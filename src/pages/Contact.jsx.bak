@@ -1,0 +1,146 @@
+import React, { useState, useEffect } from 'react';
+import './Contact.css';
+
+const contactItems = [
+  {
+    svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>,
+    title: 'Our Address',
+    lines: ['42, Anna Salai, Nungambakkam', 'Chennai – 600 006, Tamil Nadu']
+  },
+  {
+    svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-.1-8.63A2 2 0 014.95 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.9 7.91a16 16 0 006 6l.82-.82a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>,
+    title: 'Phone Numbers',
+    lines: ['+91 63858 55434']
+  },
+  {
+    svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
+    title: 'Email',
+    lines: ['care@democlinic.com', 'appointments@democlinic.com']
+  },
+  {
+    svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fb5" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>,
+    title: 'Working Hours',
+    lines: ['Mon–Fri: 8 AM – 9 PM', 'Sat: 8 AM – 7 PM | Sun: 9 AM – 2 PM']
+  },
+];
+
+export default function Contact() {
+  const [form, setForm] = useState({ name: '', phone: '', email: '', subject: '', message: '' });
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+  const handleSubmit = e => {
+    e.preventDefault();
+    setSent(true);
+    setTimeout(() => setSent(false), 6000);
+    setForm({ name: '', phone: '', email: '', subject: '', message: '' });
+  };
+
+  return (
+    <div className="contact-page">
+      <section className="page-hero">
+        <div className="container">
+          <div className="section-label" style={{ color: '#7dd3fc', justifyContent: 'center' }}>Get In Touch</div>
+          <h1>Contact Us</h1>
+          <p>We're here to help. Reach out anytime and we'll respond as quickly as possible.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="contact-info-row">
+            {contactItems.map((info, i) => (
+              <div key={i} className="contact-info-card card fade-in" style={{ animationDelay: `${i * 0.1}s` }}>
+                <div className="cic-icon">{info.svg}</div>
+                <h4>{info.title}</h4>
+                {info.lines.map((l, j) => <p key={j}>{l}</p>)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="contact-layout">
+            <div className="contact-form-wrap card">
+              <h3 className="section-title" style={{ fontSize: '1.6rem', marginBottom: 8 }}>Send Us a Message</h3>
+              <p style={{ color: 'var(--text-secondary)', marginBottom: 32, fontSize: 15 }}>
+                Fill in the form and our team will get back to you within 2 business hours.
+              </p>
+              {sent && (
+                <div className="contact-success">
+                  ✅ Thank you! Your message has been sent. We'll be in touch soon.
+                </div>
+              )}
+              <form onSubmit={handleSubmit}>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="Full name" required />
+                  </div>
+                  <div className="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="Mobile number" />
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label>Email Address *</label>
+                  <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="your@email.com" required />
+                </div>
+                <div className="form-group">
+                  <label>Subject</label>
+                  <select name="subject" value={form.subject} onChange={handleChange}>
+                    <option value="">— Select subject —</option>
+                    <option>General Enquiry</option>
+                    <option>Appointment Query</option>
+                    <option>Medical Records</option>
+                    <option>Insurance & Billing</option>
+                    <option>Feedback</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>Your Message *</label>
+                  <textarea name="message" value={form.message} onChange={handleChange} placeholder="How can we help you?" required />
+                </div>
+                <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', padding: 16 }}>
+                  Send Message →
+                </button>
+              </form>
+            </div>
+
+            <div className="map-wrap">
+              <h3 className="section-title" style={{ fontSize: '1.4rem', marginBottom: 20 }}>Find Us on the Map</h3>
+              <div className="map-container">
+                <iframe
+                  title="Democlinic Location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6073892699595!2d80.24133687453737!3d13.05757998725918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265847960f2f3%3A0x3bfea6bca4d8c7b0!2sAnna%20Salai%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                  width="100%"
+                  height="400"
+                  style={{ border: 0, borderRadius: 'var(--radius-md)' }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <div className="directions-card">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{marginRight:8}}><polygon points="3,11 22,2 13,21 11,13 3,11"/></svg>
+                  Getting Here
+                </h4>
+                <ul>
+                  <li>🚇 <strong>Metro:</strong> Nungambakkam Station (200m walk)</li>
+                  <li>🚌 <strong>Bus:</strong> Routes 5, 5C, 27D stop nearby</li>
+                  <li>🅿️ <strong>Parking:</strong> Free parking for 50 vehicles</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
